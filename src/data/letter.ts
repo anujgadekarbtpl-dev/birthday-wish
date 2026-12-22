@@ -1,0 +1,16 @@
+export const LETTER_PARAGRAPHS = [
+  "Hey bubaaa,",
+  "Happy Birthday bachhuuu. ❤️",
+  "This is a very special day for you and also for me.",
+  "My two favourite days in the year are 20th February and 23rd December. For a long time, I felt these two dates had some special connection, and recently I found the answer to that connection — the relation between these two days is LOVE. ❤️",
+  "I know you're a very mature girl, ani asa kahi balish sarakha tula avdel or not, I don't know. But I genuinely love doing these little things to make you happy and make you feel special.",
+  "You are the person who has supported me and given direction to my life — my life path, my fashion, my aim, my lifestyle, everything.",
+  "2024 madhe bhetlela Anuj and atta tuzya sobat rahun tu sudharavlela Anuj khup different aahe.",
+  "Thank you for being mine, Bubaaa.",
+  "I know tu asa show karte ki you don't care about me, but I can feel all the care you have for me. Khup kalaji ahe yr tula mazi. Me ajari astani saglyat jast koni helper asel tar it's you.",
+  "It's my bad habit ki me khup chuka karato ani mala samjat pn nahi ki me chuka kelyat ani kay kelayt. But yr, my love is very pure for you. Asa kahich nahiye ki me chuki karatoy so tula khup light ghetoy. I never want you to feel that way.",
+  "Me he write kartani khup goshati ahet jya sangavya vattayet, but will tell you some another day.",
+  "It's your birthday today, so enjoy it to the fullest.",
+  "Love uhh,\nMissing uhh,",
+  "Once again, Happy Birthday sweetheart. ❤️",
+];

@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-serif: var(--font-playfair), serif;
+    --font-editorial: var(--font-cormorant), serif;
+    --font-script: var(--font-great-vibes), cursive;
+    --font-sans: var(--font-dm-sans), sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(112vh) translateX(65px) rotate(360deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-petal {
+  animation: floatPetal linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmerSweep 3.2s ease-in-out infinite;
+}
+
+/* Luminous Sapphire & Ice Frosted Glass */
+.glass-premium {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(125, 211, 252, 0.06)
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  box-shadow:
+    0 24px 60px -15px rgba(7, 25, 58, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* Crystal Ice-Blue Photo Bezel */
+.glass-photo {
+  background: linear-gradient(
+    145deg,
+    rgba(224, 242, 254, 0.18),
+    rgba(56, 189, 248, 0.08)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(186, 230, 253, 0.36);
+  box-shadow:
+    0 20px 50px -12px rgba(6, 24, 58, 0.65),
+    0 0 30px -10px rgba(56, 189, 248, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.letter-glass {
+  background: linear-gradient(
+    160deg,
+    rgba(14, 38, 78, 0.82),
+    rgba(9, 24, 54, 0.90)
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  box-shadow:
+    0 30px 70px -15px rgba(4, 16, 40, 0.75),
+    0 0 40px -12px rgba(56, 189, 248, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
