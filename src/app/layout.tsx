@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${cormorant.variable} ${greatVibes.variable} ${dmSans.variable}`}>
-      <body className="font-sans antialiased bg-[#07142B] text-[#F0F7FF] overflow-x-hidden selection:bg-[#38BDF8]/30 selection:text-white">
+      <body className="font-sans antialiased bg-[#FFF8F3] text-[#2D1B2E] overflow-x-hidden selection:bg-[#FB7185]/25 selection:text-[#2D1B2E]">
         {children}
         <MusicToggle />
       </body>

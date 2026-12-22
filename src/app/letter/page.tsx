@@ -22,10 +22,10 @@ export default function LetterPage() {
         transition={{ duration: 0.7 }}
         className="max-w-2xl w-full text-center"
       >
-        <p className="font-script text-3xl sm:text-5xl text-[#7DD3FC]">
+        <p className="font-script text-3xl sm:text-5xl text-[#E11D48]">
           Finally, you&apos;re here, Bubaaa...
         </p>
-        <p className="mt-3 font-editorial text-lg sm:text-2xl text-[#E0F2FE]/90 leading-relaxed">
+        <p className="mt-3 font-editorial text-lg sm:text-2xl text-[#4A3041] leading-relaxed">
           Today, the world celebrates you.
           <br />
           But I have my own little way of celebrating you.
@@ -52,24 +52,24 @@ export default function LetterPage() {
             transition={{ duration: 0.85, type: "spring", bounce: 0.22 }}
             className="relative mt-8 sm:mt-10 w-full max-w-2xl letter-glass rounded-3xl p-6 sm:p-12 overflow-hidden"
           >
-            {/* Ice-blue corner flourishes */}
-            <div className="pointer-events-none absolute top-3.5 left-3.5 h-6 w-6 rounded-tl-xl border-t border-l border-[#7DD3FC]/55" />
-            <div className="pointer-events-none absolute top-3.5 right-3.5 h-6 w-6 rounded-tr-xl border-t border-r border-[#7DD3FC]/55" />
-            <div className="pointer-events-none absolute bottom-3.5 left-3.5 h-6 w-6 rounded-bl-xl border-b border-l border-[#7DD3FC]/55" />
-            <div className="pointer-events-none absolute bottom-3.5 right-3.5 h-6 w-6 rounded-br-xl border-b border-r border-[#7DD3FC]/55" />
+            {/* Warm Gold Corner Flourishes */}
+            <div className="pointer-events-none absolute top-3.5 left-3.5 h-6 w-6 rounded-tl-xl border-t border-l border-[#F59E0B]/45" />
+            <div className="pointer-events-none absolute top-3.5 right-3.5 h-6 w-6 rounded-tr-xl border-t border-r border-[#F59E0B]/45" />
+            <div className="pointer-events-none absolute bottom-3.5 left-3.5 h-6 w-6 rounded-bl-xl border-b border-l border-[#F59E0B]/45" />
+            <div className="pointer-events-none absolute bottom-3.5 right-3.5 h-6 w-6 rounded-br-xl border-b border-r border-[#F59E0B]/45" />
 
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.5 }}
-              className="mb-7 flex items-center justify-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#7DD3FC]"
+              className="mb-7 flex items-center justify-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#D97706] font-semibold"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>23rd December • For Nehaa</span>
               <Sparkles className="h-3.5 w-3.5" />
             </motion.div>
 
-            <div className="space-y-4 sm:space-y-5 font-editorial text-lg sm:text-xl leading-relaxed text-[#F0F7FF]/95">
+            <div className="space-y-4 sm:space-y-5 font-editorial text-lg sm:text-xl leading-relaxed text-[#2D1B2E]">
               {LETTER_PARAGRAPHS.map((para, idx) => (
                 <motion.p
                   key={idx}
@@ -89,24 +89,24 @@ export default function LetterPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="mt-10 pt-6 border-t border-white/15 text-center"
+              className="mt-10 pt-6 border-t border-[#E5D3C8] text-center"
             >
-              <p className="font-script text-3xl sm:text-4xl text-[#7DD3FC]">Forever yours, Anuj</p>
+              <p className="font-script text-3xl sm:text-4xl text-[#2D1B2E]">Forever yours, Anuj</p>
               <motion.div
-                animate={{ scale: [1, 1.22, 1] }}
+                animate={{ scale: [1, 1.24, 1] }}
                 transition={{ duration: 1.8, repeat: Infinity }}
                 className="mt-3 inline-flex"
               >
-                <Heart className="h-5 w-5 fill-[#7DD3FC] text-[#7DD3FC]" />
+                <Heart className="h-5 w-5 fill-[#E11D48] text-[#E11D48]" />
               </motion.div>
             </motion.div>
 
             <div className="mt-9 text-center">
               <Link
                 href="/journey"
-                className="relative inline-flex min-h-[46px] items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#7DD3FC] via-[#38BDF8] to-[#3B82F6] px-7 sm:px-8 py-3.5 text-sm font-semibold tracking-wide text-[#07142B] shadow-[0_10px_28px_rgba(56,189,248,0.35)] transition-transform hover:scale-105"
+                className="relative inline-flex min-h-[46px] items-center gap-2 overflow-hidden rounded-full bg-[#E11D48] hover:bg-[#BE123C] px-7 sm:px-8 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_10px_28px_rgba(225,29,72,0.32)] transition-transform hover:scale-105"
               >
-                <span className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent animate-shimmer" />
+                <span className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-shimmer" />
                 <span className="relative z-10">Let&apos;s Revisit Our Journey ♡</span>
               </Link>
             </div>

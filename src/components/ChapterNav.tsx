@@ -29,17 +29,17 @@ export function ChapterNav() {
             key={ch.href}
             href={ch.href}
             className={`relative flex items-center gap-1.5 rounded-full px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold tracking-wide transition-colors whitespace-nowrap ${
-              active ? "text-[#07142B]" : "text-[#E0F2FE]/80 hover:text-white"
+              active ? "text-white" : "text-[#4A3041]/80 hover:text-[#2D1B2E]"
             }`}
           >
             {active && (
               <motion.span
                 layoutId="activeChapterPill"
                 transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-[#7DD3FC] to-[#38BDF8] shadow-[0_4px_16px_rgba(56,189,248,0.45)] -z-10"
+                className="absolute inset-0 rounded-full bg-[#E11D48] shadow-[0_4px_14px_rgba(225,29,72,0.35)] -z-10"
               />
             )}
-            <Icon className="h-3.5 w-3.5 shrink-0" />
+            <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? "text-white" : "text-[#D97706]"}`} />
             <span className="hidden xs:inline sm:inline">{ch.label}</span>
             <span className="xs:hidden sm:hidden">{ch.shortLabel}</span>
           </Link>

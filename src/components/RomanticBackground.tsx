@@ -10,6 +10,7 @@ interface Petal {
   size: number;
   blur: string;
   opacity: number;
+  color: string;
 }
 
 interface Sparkle {
@@ -19,7 +20,11 @@ interface Sparkle {
   duration: string;
   delay: string;
   size: number;
+  color: string;
 }
+
+const HEART_COLORS = ["#E11D48", "#FB7185", "#F97316", "#8B5CF6"];
+const SPARKLE_COLORS = ["#F59E0B", "#EC4899", "#0EA5E9"];
 
 export function RomanticBackground() {
   const [petals, setPetals] = useState<Petal[]>([]);
@@ -34,78 +39,81 @@ export function RomanticBackground() {
         delay: `${Math.random() * 10}s`,
         size: 9 + Math.random() * 10,
         blur: i % 3 === 0 ? "blur-[1px]" : "",
-        opacity: 0.25 + Math.random() * 0.3,
+        opacity: 0.25 + Math.random() * 0.25,
+        color: HEART_COLORS[i % HEART_COLORS.length],
       }))
     );
 
     setSparkles(
-      Array.from({ length: 28 }, (_, i) => ({
+      Array.from({ length: 24 }, (_, i) => ({
         id: i,
         left: `${Math.random() * 100}%`,
         top: `${Math.random() * 100}%`,
-        duration: `${2.2 + Math.random() * 3.2}s`,
+        duration: `${2.4 + Math.random() * 3.2}s`,
         delay: `${Math.random() * 4}s`,
-        size: 2.5 + Math.random() * 3.5,
+        size: 3 + Math.random() * 3.5,
+        color: SPARKLE_COLORS[i % SPARKLE_COLORS.length],
       }))
     );
   }, []);
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-      {/* Luminous Sapphire-to-Ocean Blue Canvas */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#07142B] via-[#0E2954] to-[#133B70]" />
+      {/* Bright Warm Cream-to-Sunset-Peach & Soft Lilac Canvas */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#FFFDF9] via-[#FFE8DA] to-[#F3E8FF]" />
 
-      {/* Vibrant Sky, Cobalt & Periwinkle Bokeh Orbs */}
+      {/* Luminous Pastel Multicolor Ambient Orbs (shines behind frosted glass) */}
       <motion.div
         animate={{
-          x: [0, 50, -25, 0],
+          x: [0, 45, -20, 0],
           y: [0, 35, -20, 0],
-          scale: [1, 1.15, 0.95, 1],
+          scale: [1, 1.14, 0.95, 1],
         }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-32 -left-28 w-[24rem] sm:w-[34rem] h-[24rem] sm:h-[34rem] rounded-full bg-[#38BDF8]/30 blur-[105px]"
+        className="absolute -top-32 -left-24 w-[24rem] sm:w-[34rem] h-[24rem] sm:h-[34rem] rounded-full bg-[#FDBA74]/45 blur-[100px]"
       />
       <motion.div
         animate={{
-          x: [0, -45, 30, 0],
+          x: [0, -45, 25, 0],
           y: [0, -35, 25, 0],
-          scale: [1, 1.16, 0.94, 1],
+          scale: [1, 1.15, 0.94, 1],
         }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-[-8rem] right-[-5rem] w-[26rem] sm:w-[36rem] h-[26rem] sm:h-[36rem] rounded-full bg-[#3B82F6]/35 blur-[115px]"
+        className="absolute bottom-[-8rem] right-[-5rem] w-[26rem] sm:w-[36rem] h-[26rem] sm:h-[36rem] rounded-full bg-[#C4B5FD]/45 blur-[110px]"
       />
       <motion.div
         animate={{
           x: [0, 30, -30, 0],
           y: [0, -25, 25, 0],
-          opacity: [0.18, 0.34, 0.18],
+          opacity: [0.35, 0.55, 0.35],
         }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[22rem] sm:w-[30rem] h-[22rem] sm:h-[30rem] rounded-full bg-[#818CF8]/25 blur-[100px]"
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[22rem] sm:w-[30rem] h-[22rem] sm:h-[30rem] rounded-full bg-[#BAE6FD]/45 blur-[100px]"
       />
 
-      {/* Twinkling Ice-Blue & Silver Stardust */}
+      {/* Twinkling Gold, Rose & Sky Stardust */}
       {sparkles.map((s) => (
         <span
           key={s.id}
-          className="absolute rounded-full bg-[#BAE6FD] animate-twinkle"
+          className="absolute rounded-full animate-twinkle"
           style={{
             left: s.left,
             top: s.top,
             width: s.size,
             height: s.size,
+            backgroundColor: s.color,
             animationDuration: s.duration,
             animationDelay: s.delay,
-            boxShadow: "0 0 12px rgba(125, 211, 252, 0.9)",
+            boxShadow: `0 0 8px ${s.color}`,
           }}
         />
       ))}
 
-      {/* Floating Ice-Blue Hearts */}
+      {/* Floating Multicolor Love Signs */}
       {petals.map((p) => (
         <svg
           key={p.id}
-          className={`absolute -top-10 animate-petal text-[#7DD3FC] ${p.blur}`}
+          className={`absolute -top-10 animate-petal ${p.blur}`}
           style={{
             left: p.left,
             animationDuration: p.duration,
@@ -113,6 +121,7 @@ export function RomanticBackground() {
             width: p.size,
             height: p.size,
             opacity: p.opacity,
+            color: p.color,
           }}
           viewBox="0 0 24 24"
           fill="currentColor"

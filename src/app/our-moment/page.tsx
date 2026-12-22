@@ -7,6 +7,13 @@ import { ChapterNav } from "@/components/ChapterNav";
 import { ExploreGalleryModal } from "@/components/ExploreGalleryModal";
 import { JOURNEY_MILESTONES, Milestone } from "@/data/journey";
 
+const PATH_BADGE_COLORS = [
+  "bg-[#FEF3C7] text-[#B45309]",
+  "bg-[#E0F2FE] text-[#0369A1]",
+  "bg-[#EDE9FE] text-[#6D28D9]",
+  "bg-[#FFE4E6] text-[#BE123C]",
+];
+
 export default function OurMomentPage() {
   const [selected, setSelected] = useState<Milestone | null>(null);
 
@@ -22,12 +29,12 @@ export default function OurMomentPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75 }}
         >
-          <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#7DD3FC]">
+          <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#D97706] font-semibold">
             <Sparkles className="h-3.5 w-3.5" />
             Chapter III • Our Moment
             <Sparkles className="h-3.5 w-3.5" />
           </span>
-          <h1 className="mt-2 font-serif text-3xl sm:text-5xl text-[#F8FBFF]">
+          <h1 className="mt-2 font-serif text-3xl sm:text-5xl text-[#2D1B2E]">
             One Picture, A Thousand Feelings.
           </h1>
         </motion.div>
@@ -39,7 +46,7 @@ export default function OurMomentPage() {
           transition={{ duration: 0.9, delay: 0.15 }}
           className="relative mx-auto mt-8 sm:mt-10 max-w-2xl rounded-3xl glass-photo p-3 sm:p-4"
         >
-          <div className="relative overflow-hidden rounded-2xl aspect-[4/5] sm:aspect-[4/3] bg-[#07142B]/40 group">
+          <div className="relative overflow-hidden rounded-2xl aspect-[4/5] sm:aspect-[4/3] bg-white/40 group">
             <motion.img
               src="/images/our-moment.jpg"
               alt="Our Special Moment"
@@ -47,13 +54,13 @@ export default function OurMomentPage() {
               transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
               className="w-full h-full object-cover"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#07142B]/35 via-transparent to-white/20" />
-            <div className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-[#07142B]/70 border border-[#7DD3FC]/40 px-3 py-1 text-xs font-medium text-[#F8FBFF] backdrop-blur-md shadow">
-              <Heart className="h-3.5 w-3.5 fill-[#7DD3FC] text-[#7DD3FC]" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/15 via-transparent to-white/25" />
+            <div className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#2D1B2E] backdrop-blur-md shadow">
+              <Heart className="h-3.5 w-3.5 fill-[#E11D48] text-[#E11D48]" />
               <span>Our Favourite Frame</span>
             </div>
           </div>
-          <p className="mt-4 mb-2 font-editorial italic text-base sm:text-xl text-[#E0F2FE]/90">
+          <p className="mt-4 mb-2 font-editorial italic text-base sm:text-xl text-[#4A3041]">
             &ldquo;Not just a photograph, but one of my favourite little pieces of happiness.&rdquo;
           </p>
         </motion.div>
@@ -67,13 +74,13 @@ export default function OurMomentPage() {
             transition={{ duration: 0.7 }}
             className="mb-8 sm:mb-10"
           >
-            <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#7DD3FC]">
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#D97706] font-semibold">
               Every Step Along The Way
             </p>
-            <h2 className="mt-2 font-serif text-2xl sm:text-4xl text-[#F8FBFF]">
+            <h2 className="mt-2 font-serif text-2xl sm:text-4xl text-[#2D1B2E]">
               A Frame From Each Path We Walked
             </h2>
-            <p className="mt-2 font-editorial italic text-base sm:text-lg text-[#E0F2FE]/80">
+            <p className="mt-2 font-editorial italic text-base sm:text-lg text-[#5C4352]">
               Tap any memory — or Explore More for the full animated gallery
             </p>
           </motion.div>
@@ -87,24 +94,25 @@ export default function OurMomentPage() {
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   whileHover={{ y: -6 }}
+                  whileTap={{ scale: 0.985 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.65, delay: idx * 0.08 }}
                   onClick={() => setSelected(path)}
-                  className="group relative cursor-pointer rounded-3xl glass-photo p-3 sm:p-3.5 text-left transition-all duration-300 hover:border-[#7DD3FC]/70"
+                  className="group relative cursor-pointer rounded-3xl glass-photo p-3 sm:p-3.5 text-left transition-all duration-300 hover:border-white"
                 >
-                  <div className="relative overflow-hidden rounded-2xl aspect-[4/3] bg-[#07142B]/40">
+                  <div className="relative overflow-hidden rounded-2xl aspect-[4/3] bg-white/40">
                     <img
                       src={path.image}
                       alt={path.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#07142B]/45 via-transparent to-white/20" />
-                    <span className="absolute top-3 left-3 rounded-full bg-[#07142B]/70 border border-white/25 px-3 py-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-[#F8FBFF] backdrop-blur-md">
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/25" />
+                    <span className={`absolute top-3 left-3 rounded-full px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider shadow-sm ${PATH_BADGE_COLORS[idx % PATH_BADGE_COLORS.length]}`}>
                       Path 0{idx + 1} • {path.date}
                     </span>
                     {hasGallery && (
-                      <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#38BDF8]/90 px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold text-[#07142B] shadow backdrop-blur-sm">
-                        <Images className="h-3 w-3" />
+                      <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold text-[#2D1B2E] shadow">
+                        <Images className="h-3 w-3 text-[#E11D48]" />
                         {path.gallery!.length} Photos
                       </span>
                     )}
@@ -112,16 +120,16 @@ export default function OurMomentPage() {
 
                   <div className="px-1.5 pt-4 pb-1 flex flex-wrap items-end justify-between gap-3">
                     <div>
-                      <h3 className="font-serif text-xl sm:text-2xl text-[#F8FBFF] group-hover:text-[#7DD3FC] transition-colors">
+                      <h3 className="font-serif text-xl sm:text-2xl text-[#2D1B2E] group-hover:text-[#E11D48] transition-colors">
                         {path.title}
                       </h3>
-                      <p className="mt-1 font-editorial italic text-base sm:text-lg text-[#E0F2FE]/85">
+                      <p className="mt-1 font-editorial italic text-base sm:text-lg text-[#5C4352]">
                         {path.caption}
                       </p>
                     </div>
 
                     {hasGallery && (
-                      <span className="shrink-0 rounded-full bg-gradient-to-r from-[#7DD3FC] to-[#38BDF8] px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#07142B] shadow transition-transform group-hover:scale-105">
+                      <span className="shrink-0 rounded-full bg-[#E11D48] px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-white shadow transition-transform group-hover:scale-105">
                         Explore More →
                       </span>
                     )}
@@ -140,13 +148,13 @@ export default function OurMomentPage() {
           transition={{ duration: 0.8 }}
           className="mt-16 sm:mt-20 space-y-4 max-w-2xl mx-auto"
         >
-          <p className="font-editorial text-lg sm:text-2xl text-[#E0F2FE]/90">
+          <p className="font-editorial text-lg sm:text-2xl text-[#4A3041]">
             Nehaa, no matter how many pages I create, no website could ever contain everything I feel for you.
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#F8FBFF]">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#2D1B2E]">
             Happy Birthday, My Bubuuuu ❤️
           </h2>
-          <p className="font-script text-4xl text-[#7DD3FC]">Forever your Anuj.</p>
+          <p className="font-script text-4xl text-[#E11D48]">Forever your Anuj.</p>
         </motion.div>
 
         <motion.div
@@ -157,13 +165,13 @@ export default function OurMomentPage() {
           className="mt-12 sm:mt-14 max-w-2xl mx-auto rounded-3xl glass-premium p-6 sm:p-8"
         >
           <motion.div
-            animate={{ scale: [1, 1.18, 1] }}
+            animate={{ scale: [1, 1.2, 1] }}
             transition={{ repeat: Infinity, duration: 2 }}
-            className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#38BDF8]/15 border border-[#7DD3FC]/40 shadow-inner"
+            className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#FFE4E6] shadow-inner"
           >
-            <Heart className="h-6 w-6 fill-[#7DD3FC] text-[#7DD3FC]" />
+            <Heart className="h-6 w-6 fill-[#E11D48] text-[#E11D48]" />
           </motion.div>
-          <p className="font-editorial text-lg sm:text-xl leading-relaxed text-[#F0F7FF]">
+          <p className="font-editorial text-lg sm:text-xl leading-relaxed text-[#2D1B2E]">
             Some stories are written in books.
             <br />
             Ours is written in little moments.
