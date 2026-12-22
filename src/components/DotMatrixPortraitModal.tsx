@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { RotateCcw, Sparkles, X } from "lucide-react";
 
 interface Particle {
@@ -670,16 +670,15 @@ export function DotMatrixPortraitModal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, onClose]);
 
+  if (!isOpen) return null;
+
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.45 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-0 overflow-hidden"
-        >
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.35 }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-0 overflow-hidden"
+    >
           {/* Minimal Close Button */}
           <button
             type="button"
@@ -745,7 +744,5 @@ export function DotMatrixPortraitModal({
             )}
           </div>
         </motion.div>
-      )}
-    </AnimatePresence>
   );
 }

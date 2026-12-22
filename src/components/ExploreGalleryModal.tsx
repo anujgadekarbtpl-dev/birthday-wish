@@ -62,25 +62,24 @@ export function ExploreGalleryModal({ milestone, onClose }: ExploreGalleryModalP
     setIndex((prev) => (prev + dir + photos.length) % photos.length);
   };
 
+  if (!milestone) return null;
+
   return (
-    <AnimatePresence>
-      {milestone && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#061024]/85 p-3 sm:p-6 backdrop-blur-xl"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 14 }}
-            transition={{ type: "spring", stiffness: 260, damping: 24 }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl letter-glass p-4 sm:p-6"
-          >
+    <motion.div
+      key={milestone.id}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25 }}
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#061024]/85 p-3 sm:p-6 backdrop-blur-xl"
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 280, damping: 24 }}
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl letter-glass p-4 sm:p-6"
+      >
             {/* Header */}
             <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-white/20">
               <div>
@@ -206,10 +205,7 @@ export function ExploreGalleryModal({ milestone, onClose }: ExploreGalleryModalP
                     >
                       <img src={src} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
                       {active && (
-                        <motion.span
-                          layoutId="activeGalleryThumb"
-                          className="absolute inset-0 ring-2 ring-white/75 rounded-xl pointer-events-none"
-                        />
+                        <span className="absolute inset-0 ring-2 ring-white/75 rounded-xl pointer-events-none" />
                       )}
                     </button>
                   );
@@ -218,7 +214,5 @@ export function ExploreGalleryModal({ milestone, onClose }: ExploreGalleryModalP
             )}
           </motion.div>
         </motion.div>
-      )}
-    </AnimatePresence>
   );
 }
