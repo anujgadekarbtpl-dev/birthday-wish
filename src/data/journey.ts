@@ -54,7 +54,7 @@ export const JOURNEY_MILESTONES: Milestone[] = [
     gallery: [
       "/images/bf.jpeg",
       "/images/bf2.jpg",
-      "/images/bf3.png",
+      "/images/bf3.jpeg",
       "/images/bf4.png",
       "/images/bf5.png",
       "/images/bf6.png",

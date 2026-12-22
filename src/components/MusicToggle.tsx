@@ -33,15 +33,15 @@ export function MusicToggle() {
         whileTap={{ scale: 0.95 }}
         onClick={toggle}
         aria-label={playing ? "Pause background music" : "Play background music"}
-        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex items-center gap-2 rounded-full glass-premium px-3.5 sm:px-4 py-2.5 text-sm text-[#2D1B2E] transition-colors hover:border-[#E11D48]/40"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex items-center gap-2 rounded-full glass-premium px-3.5 sm:px-4 py-2.5 text-sm text-white transition-colors hover:border-white/60"
       >
         {playing && (
-          <span className="absolute inset-0 rounded-full border border-[#E11D48]/50 animate-ping pointer-events-none" />
+          <span className="absolute inset-0 rounded-full border border-[#FB7185]/60 animate-ping pointer-events-none" />
         )}
         {playing ? (
-          <Pause className="h-4 w-4 text-[#E11D48]" />
+          <Pause className="h-4 w-4 text-[#FB7185]" />
         ) : (
-          <Music className="h-4 w-4 text-[#D97706]" />
+          <Music className="h-4 w-4 text-[#FCD34D]" />
         )}
         <span className="font-sans text-xs font-semibold tracking-wide">
           {playing ? "Playing" : "Our Song"}
@@ -51,7 +51,7 @@ export function MusicToggle() {
             {[0, 0.2, 0.4].map((delay, idx) => (
               <span
                 key={idx}
-                className="w-0.5 h-full bg-[#E11D48] rounded-full origin-bottom"
+                className="w-0.5 h-full bg-[#FB7185] rounded-full origin-bottom"
                 style={{ animation: `eqBar 0.9s ease-in-out ${delay}s infinite` }}
               />
             ))}

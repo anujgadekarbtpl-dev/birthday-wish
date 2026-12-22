@@ -11,10 +11,10 @@ const ICON_MAP = {
 };
 
 const PATH_ACCENTS = [
-  { badgeBg: "bg-[#FEF3C7] border-[#F59E0B]/40 text-[#B45309]", dot: "bg-[#F59E0B] text-white", ring: "border-[#F59E0B]" },
-  { badgeBg: "bg-[#E0F2FE] border-[#0284C7]/35 text-[#0369A1]", dot: "bg-[#0284C7] text-white", ring: "border-[#0284C7]" },
-  { badgeBg: "bg-[#EDE9FE] border-[#7C3AED]/35 text-[#6D28D9]", dot: "bg-[#7C3AED] text-white", ring: "border-[#7C3AED]" },
-  { badgeBg: "bg-[#FFE4E6] border-[#E11D48]/35 text-[#BE123C]", dot: "bg-[#E11D48] text-white", ring: "border-[#E11D48]" },
+  { badgeBg: "bg-[#FCD34D]/20 border-[#FCD34D]/50 text-[#FDE68A]", dot: "bg-[#FCD34D] text-[#0A192F]", ring: "border-[#FCD34D]" },
+  { badgeBg: "bg-[#38BDF8]/20 border-[#38BDF8]/50 text-[#BAE6FD]", dot: "bg-[#38BDF8] text-[#0A192F]", ring: "border-[#38BDF8]" },
+  { badgeBg: "bg-[#A78BFA]/20 border-[#A78BFA]/50 text-[#DDD6FE]", dot: "bg-[#A78BFA] text-[#0A192F]", ring: "border-[#A78BFA]" },
+  { badgeBg: "bg-[#FB7185]/20 border-[#FB7185]/50 text-[#FECDD3]", dot: "bg-[#FB7185] text-white", ring: "border-[#FB7185]" },
 ];
 
 interface TimelineNodeProps {
@@ -45,10 +45,10 @@ export function TimelineNode({ milestone, index, onExplore }: TimelineNodeProps)
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ type: "spring", stiffness: 260, damping: 18 }}
-        className={`flex absolute left-4 md:left-1/2 top-5 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-9 h-9 md:w-10 md:h-10 rounded-full ${accent.dot} items-center justify-center ring-4 ring-white shadow-md z-10`}
+        className={`flex absolute left-4 md:left-1/2 top-5 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-9 h-9 md:w-10 md:h-10 rounded-full ${accent.dot} items-center justify-center ring-4 ring-white/25 shadow-lg z-10`}
       >
         <motion.span
-          animate={{ scale: [1, 1.5, 1], opacity: [0.55, 0, 0.55] }}
+          animate={{ scale: [1, 1.5, 1], opacity: [0.6, 0, 0.6] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
           className={`absolute inset-0 rounded-full border ${accent.ring}`}
         />
@@ -62,16 +62,16 @@ export function TimelineNode({ milestone, index, onExplore }: TimelineNodeProps)
         transition={{ type: "spring", stiffness: 280, damping: 22 }}
         className={`w-full md:w-[45%] ${isLeft ? "md:text-left" : "md:text-right"}`}
       >
-        <div className="group rounded-2xl glass-premium p-5 sm:p-6 transition-all duration-300 hover:border-white">
+        <div className="group rounded-2xl glass-premium p-5 sm:p-6 transition-all duration-300 hover:border-white/55">
           <div className={`flex items-center gap-2 ${isLeft ? "md:justify-start" : "md:justify-end"}`}>
             <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold tracking-wider uppercase ${accent.badgeBg}`}>
               {milestone.date}
             </span>
           </div>
-          <h3 className="mt-3 font-serif text-xl sm:text-2xl text-[#2D1B2E] group-hover:text-[#E11D48] transition-colors">
+          <h3 className="mt-3 font-serif text-xl sm:text-2xl text-white group-hover:text-[#FCD34D] transition-colors">
             {milestone.title}
           </h3>
-          <p className="mt-2 font-editorial text-base sm:text-lg leading-relaxed text-[#4A3041]">
+          <p className="mt-2 font-editorial text-base sm:text-lg leading-relaxed text-blue-100/90">
             {milestone.description}
           </p>
 
@@ -82,7 +82,7 @@ export function TimelineNode({ milestone, index, onExplore }: TimelineNodeProps)
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => onExplore(milestone)}
-                className="relative inline-flex min-h-[40px] items-center gap-2 overflow-hidden rounded-full bg-[#E11D48] hover:bg-[#BE123C] px-4 py-2 text-xs font-semibold tracking-wide text-white shadow-[0_6px_18px_rgba(225,29,72,0.3)] transition-all"
+                className="relative inline-flex min-h-[40px] items-center gap-2 overflow-hidden rounded-full bg-[#F43F5E] hover:bg-[#E11D48] px-4 py-2 text-xs font-semibold tracking-wide text-white shadow-[0_6px_20px_rgba(244,63,94,0.4)] transition-all"
               >
                 <span className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-shimmer" />
                 <Images className="h-3.5 w-3.5 relative z-10" />
@@ -95,7 +95,7 @@ export function TimelineNode({ milestone, index, onExplore }: TimelineNodeProps)
         </div>
       </motion.div>
 
-      {/* Glassy Photo Bezel */}
+      {/* Glossy Photo Bezel */}
       <motion.div
         initial={{ opacity: 0, scale: 0.94 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -108,23 +108,23 @@ export function TimelineNode({ milestone, index, onExplore }: TimelineNodeProps)
         <button
           type="button"
           onClick={() => onExplore?.(milestone)}
-          className="w-full text-left rounded-2xl glass-photo p-2 sm:p-2.5 focus:outline-none focus:ring-2 focus:ring-[#E11D48]/50 cursor-pointer group"
+          className="w-full text-left rounded-2xl glass-photo p-2 sm:p-2.5 focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/70 cursor-pointer group"
         >
-          <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-white/40">
+          <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-black/30">
             <img
               src={milestone.image}
               alt={milestone.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/15 via-transparent to-white/25" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/25" />
             {hasGallery && (
-              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#2D1B2E] shadow backdrop-blur-md">
-                <Images className="h-3 w-3 text-[#E11D48]" />
+              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-[#0A192F]/80 border border-white/30 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+                <Images className="h-3 w-3 text-[#FB7185]" />
                 +{milestone.gallery!.length - 1} more
               </span>
             )}
           </div>
-          <p className="mt-2.5 mb-0.5 text-center font-editorial italic text-sm text-[#5C4352]">
+          <p className="mt-2.5 mb-0.5 text-center font-editorial italic text-sm text-blue-50/90">
             {milestone.caption}
           </p>
         </button>

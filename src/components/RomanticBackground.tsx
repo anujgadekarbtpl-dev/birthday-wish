@@ -23,8 +23,8 @@ interface Sparkle {
   color: string;
 }
 
-const HEART_COLORS = ["#E11D48", "#FB7185", "#F97316", "#8B5CF6"];
-const SPARKLE_COLORS = ["#F59E0B", "#EC4899", "#0EA5E9"];
+const HEART_COLORS = ["#FB7185", "#F43F5E", "#FCD34D"];
+const SPARKLE_COLORS = ["#FFFFFF", "#BAE6FD", "#FDE68A"];
 
 export function RomanticBackground() {
   const [petals, setPetals] = useState<Petal[]>([]);
@@ -39,19 +39,19 @@ export function RomanticBackground() {
         delay: `${Math.random() * 10}s`,
         size: 9 + Math.random() * 10,
         blur: i % 3 === 0 ? "blur-[1px]" : "",
-        opacity: 0.25 + Math.random() * 0.25,
+        opacity: 0.3 + Math.random() * 0.3,
         color: HEART_COLORS[i % HEART_COLORS.length],
       }))
     );
 
     setSparkles(
-      Array.from({ length: 24 }, (_, i) => ({
+      Array.from({ length: 30 }, (_, i) => ({
         id: i,
         left: `${Math.random() * 100}%`,
         top: `${Math.random() * 100}%`,
-        duration: `${2.4 + Math.random() * 3.2}s`,
+        duration: `${2 + Math.random() * 3}s`,
         delay: `${Math.random() * 4}s`,
-        size: 3 + Math.random() * 3.5,
+        size: 2.5 + Math.random() * 3.5,
         color: SPARKLE_COLORS[i % SPARKLE_COLORS.length],
       }))
     );
@@ -59,18 +59,18 @@ export function RomanticBackground() {
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-      {/* Bright Warm Cream-to-Sunset-Peach & Soft Lilac Canvas */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#FFFDF9] via-[#FFE8DA] to-[#F3E8FF]" />
+      {/* Classic Royal Blue Gradient with Specular Depth */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0A192F] via-[#123066] to-[#1D4ED8]/70" />
 
-      {/* Luminous Pastel Multicolor Ambient Orbs (shines behind frosted glass) */}
+      {/* Glossy Radial Light Blooms for Royal Blue Shine */}
       <motion.div
         animate={{
           x: [0, 45, -20, 0],
           y: [0, 35, -20, 0],
-          scale: [1, 1.14, 0.95, 1],
+          scale: [1, 1.15, 0.95, 1],
         }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-32 -left-24 w-[24rem] sm:w-[34rem] h-[24rem] sm:h-[34rem] rounded-full bg-[#FDBA74]/45 blur-[100px]"
+        className="absolute -top-32 -left-24 w-[24rem] sm:w-[34rem] h-[24rem] sm:h-[34rem] rounded-full bg-[#38BDF8]/35 blur-[105px]"
       />
       <motion.div
         animate={{
@@ -79,19 +79,19 @@ export function RomanticBackground() {
           scale: [1, 1.15, 0.94, 1],
         }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-[-8rem] right-[-5rem] w-[26rem] sm:w-[36rem] h-[26rem] sm:h-[36rem] rounded-full bg-[#C4B5FD]/45 blur-[110px]"
+        className="absolute bottom-[-8rem] right-[-5rem] w-[26rem] sm:w-[36rem] h-[26rem] sm:h-[36rem] rounded-full bg-[#2563EB]/45 blur-[110px]"
       />
       <motion.div
         animate={{
           x: [0, 30, -30, 0],
           y: [0, -25, 25, 0],
-          opacity: [0.35, 0.55, 0.35],
+          opacity: [0.22, 0.4, 0.22],
         }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[22rem] sm:w-[30rem] h-[22rem] sm:h-[30rem] rounded-full bg-[#BAE6FD]/45 blur-[100px]"
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[22rem] sm:w-[30rem] h-[22rem] sm:h-[30rem] rounded-full bg-[#93C5FD]/25 blur-[100px]"
       />
 
-      {/* Twinkling Gold, Rose & Sky Stardust */}
+      {/* Twinkling Diamond & Gold Stardust */}
       {sparkles.map((s) => (
         <span
           key={s.id}
@@ -104,12 +104,12 @@ export function RomanticBackground() {
             backgroundColor: s.color,
             animationDuration: s.duration,
             animationDelay: s.delay,
-            boxShadow: `0 0 8px ${s.color}`,
+            boxShadow: `0 0 12px ${s.color}`,
           }}
         />
       ))}
 
-      {/* Floating Multicolor Love Signs */}
+      {/* Floating Ruby-Rose & Gold Love Signs */}
       {petals.map((p) => (
         <svg
           key={p.id}

@@ -2,7 +2,7 @@ export const LETTER_PARAGRAPHS = [
   "Hey bubaaa,",
   "Happy Birthday bachhuuu. ❤️",
   "This is a very special day for you and also for me.",
-  "My two favourite days in the year are 20th February and 23rd December. For a long time, I felt these two dates had some special connection, and recently I found the answer to that connection — the relation between these two days is LOVE. ❤️",
+  "My two favourite days in the year are 10th February and 23rd December. For a long time, I felt these two dates had some special connection, and recently I found the answer to that connection — the relation between these two days is LOVE. ❤️",
   "I know you're a very mature girl, ani asa kahi balish sarakha tula avdel or not, I don't know. But I genuinely love doing these little things to make you happy and make you feel special.",
   "You are the person who has supported me and given direction to my life — my life path, my fashion, my aim, my lifestyle, everything.",
   "2024 madhe bhetlela Anuj and atta tuzya sobat rahun tu sudharavlela Anuj khup different aahe.",
