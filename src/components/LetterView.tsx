@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Heart, Sparkles } from "lucide-react";
 import { RomanticBackground } from "@/components/RomanticBackground";
 import { EnvelopeAnimation } from "@/components/EnvelopeAnimation";
 import { ChapterNav } from "@/components/ChapterNav";
@@ -105,7 +105,10 @@ export function LetterView({ paragraphs }: { paragraphs: string[] }) {
                 className="relative inline-flex min-h-[46px] items-center gap-2 overflow-hidden rounded-full bg-[#F43F5E] hover:bg-[#E11D48] px-7 sm:px-8 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_10px_28px_rgba(244,63,94,0.4)] transition-transform hover:scale-105"
               >
                 <span className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer" />
-                <span className="relative z-10">Let&apos;s Revisit Our Journey ♡</span>
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <span>Let&apos;s Revisit Our Journey</span>
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </Link>
             </div>
           </motion.article>

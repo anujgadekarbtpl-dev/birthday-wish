@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Heart, Sparkles } from "lucide-react";
 import { RomanticBackground } from "@/components/RomanticBackground";
 import { TimelineNode } from "@/components/TimelineNode";
 import { ChapterNav } from "@/components/ChapterNav";
@@ -76,7 +76,11 @@ export function JourneyView({ milestones }: { milestones: Milestone[] }) {
             className="relative mt-8 sm:mt-10 inline-flex min-h-[48px] items-center gap-2 overflow-hidden rounded-full bg-[#F43F5E] hover:bg-[#E11D48] px-7 sm:px-8 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_10px_30px_rgba(244,63,94,0.4)] transition-transform hover:scale-105"
           >
             <span className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer" />
-            <span className="relative z-10">Click Me ♡</span>
+            <span className="relative z-10 inline-flex items-center gap-2">
+              <Sparkles className="h-4 w-4" />
+              <span>Click Me</span>
+              <ArrowRight className="h-4 w-4" />
+            </span>
           </Link>
         </motion.div>
       </div>

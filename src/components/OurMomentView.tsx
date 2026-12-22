@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Heart, Sparkles } from "lucide-react";
+import { ArrowLeft, Heart, RotateCcw, Sparkles } from "lucide-react";
 import { RomanticBackground } from "@/components/RomanticBackground";
 import { ChapterNav } from "@/components/ChapterNav";
 import { DotMatrixPortraitModal } from "@/components/DotMatrixPortraitModal";
@@ -34,15 +35,22 @@ export function OurMomentView() {
           <h1 className="mt-2 font-serif text-3xl sm:text-5xl text-white">
             One Picture, A Thousand Feelings.
           </h1>
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => setShowPortrait(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/30 px-5 py-2 text-xs font-semibold tracking-wide text-white hover:bg-white/25 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/30 px-5 py-2.5 text-xs font-semibold tracking-wide text-white hover:bg-white/25 transition"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#FCD34D]" />
-              <span>Replay Dot Matrix Portrait</span>
+              <RotateCcw className="h-3.5 w-3.5 text-[#FCD34D]" />
+              <span>Replay Portrait Reveal</span>
             </button>
+            <Link
+              href="/journey"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-5 py-2.5 text-xs font-semibold tracking-wide text-blue-100 hover:bg-white/20 transition"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Back to Our Journey</span>
+            </Link>
           </div>
         </motion.div>
 
@@ -81,8 +89,9 @@ export function OurMomentView() {
           <p className="font-editorial text-lg sm:text-2xl text-blue-100/90">
             Nehaa, no matter how many pages I create, no website could ever contain everything I feel for you.
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-white">
-            Happy Birthday, My Bubuuuu ❤️
+          <h2 className="font-serif text-3xl sm:text-4xl text-white inline-flex flex-wrap items-center justify-center gap-2.5">
+            <span>Happy Birthday, My Bubuuuu</span>
+            <Heart className="h-7 w-7 fill-[#FB7185] text-[#FB7185]" />
           </h2>
           <p className="font-script text-4xl text-[#FCD34D]">Forever your Anuj.</p>
         </motion.div>
@@ -106,7 +115,10 @@ export function OurMomentView() {
             <br />
             Ours is written in little moments.
             <br />
-            And I hope we keep writing ours together. ❤️
+            <span className="inline-flex items-center justify-center gap-1.5">
+              <span>And I hope we keep writing ours together.</span>
+              <Heart className="h-4 w-4 fill-[#FB7185] text-[#FB7185] inline" />
+            </span>
           </p>
         </motion.div>
       </div>

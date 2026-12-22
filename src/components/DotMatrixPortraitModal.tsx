@@ -30,15 +30,81 @@ type StagePhase =
   | "loading"
   | "portrait"
   | "hold_portrait"
+  | "exit_portrait"
   | "birthday"
   | "hold_birthday"
   | "text"
   | "hold_text"
-  | "rose"
+  | "ummaaa"
+  | "hold_ummaaa"
+  | "heart"
   | "complete"
   | "error";
 
 const PORTRAIT_SRC = "/images/portrait.jpg";
+
+function buildSingleLineTargets(
+  boxW: number,
+  boxH: number,
+  offsetX: number,
+  offsetY: number,
+  step: number,
+  text: string
+): TargetDot[] {
+  const cols = Math.floor(boxW / step);
+  const rows = Math.floor(boxH / step);
+  const off = document.createElement("canvas");
+  off.width = boxW;
+  off.height = boxH;
+  const ctx = off.getContext("2d");
+  if (!ctx) return [];
+
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, boxW, boxH);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  let size = Math.floor(Math.min(boxW * 0.19, boxH * 0.22));
+  ctx.font = `italic 800 ${size}px Georgia, "Playfair Display", serif`;
+  const maxW = boxW * 0.86;
+  const measured = ctx.measureText(text).width;
+  if (measured > maxW && measured > 0) {
+    size = Math.floor(size * (maxW / measured));
+    ctx.font = `italic 800 ${size}px Georgia, "Playfair Display", serif`;
+  }
+  ctx.fillText(text, boxW / 2, boxH * 0.5);
+
+  const imgData = ctx.getImageData(0, 0, boxW, boxH).data;
+  const dots: TargetDot[] = [];
+  const maxR = step * 0.46;
+
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const cx = Math.floor((col + 0.5) * step);
+      const cy = Math.floor((row + 0.5) * step);
+      let sum = 0;
+      let count = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const px = Math.max(0, Math.min(boxW - 1, cx + dx));
+          const py = Math.max(0, Math.min(boxH - 1, cy + dy));
+          sum += imgData[(py * boxW + px) * 4];
+          count++;
+        }
+      }
+      const lum = sum / (count * 255);
+      if (lum > 0.15) {
+        dots.push({
+          x: offsetX + (col + 0.5) * step,
+          y: offsetY + (row + 0.5) * step,
+          r: Math.max(step * 0.24, Math.min(1, lum * 1.15) * maxR),
+        });
+      }
+    }
+  }
+  return dots;
+}
 
 function buildTextTargets(
   width: number,
@@ -113,151 +179,62 @@ function buildTextTargets(
   return dots;
 }
 
-function buildRoseTargets(width: number, height: number, step: number): TargetDot[] {
-  const cols = Math.floor(width / step);
-  const rows = Math.floor(height / step);
+function buildHeartTargets(
+  boxW: number,
+  boxH: number,
+  offsetX: number,
+  offsetY: number,
+  step: number
+): TargetDot[] {
+  const cols = Math.floor(boxW / step);
+  const rows = Math.floor(boxH / step);
   const off = document.createElement("canvas");
-  off.width = width;
-  off.height = height;
+  off.width = boxW;
+  off.height = boxH;
   const ctx = off.getContext("2d");
   if (!ctx) return [];
 
   ctx.fillStyle = "#000000";
-  ctx.fillRect(0, 0, width, height);
+  ctx.fillRect(0, 0, boxW, boxH);
 
-  const cx = width * 0.5;
-  const cy = height * 0.36;
-  const scale = Math.min(width, height) * 0.0046;
+  const cx = boxW * 0.5;
+  const cy = boxH * 0.48;
+  // Small, crisp, iconic love heart
+  const s = Math.min(boxW, boxH) * 0.19;
 
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.scale(scale, scale);
 
-  // Bright, clearly visible stem
-  ctx.strokeStyle = "#DCDCDC";
-  ctx.lineWidth = 7.5;
-  ctx.lineCap = "round";
+  const grad = ctx.createRadialGradient(-s * 0.25, -s * 0.25, s * 0.08, 0, 0, s * 1.35);
+  grad.addColorStop(0, "#FFFFFF");
+  grad.addColorStop(0.6, "#EBEBEB");
+  grad.addColorStop(1, "#9E9E9E");
+
+  ctx.fillStyle = grad;
   ctx.beginPath();
-  ctx.moveTo(0, 34);
-  ctx.quadraticCurveTo(-8, 85, 3, 138);
-  ctx.stroke();
-
-  // Small thorns on stem
-  ctx.fillStyle = "#FFFFFF";
-  const drawThorn = (tx: number, ty: number, dir: number) => {
-    ctx.beginPath();
-    ctx.moveTo(tx, ty - 4);
-    ctx.lineTo(tx + dir * 10, ty);
-    ctx.lineTo(tx, ty + 4);
-    ctx.closePath();
-    ctx.fill();
-  };
-  drawThorn(-3, 72, -1);
-  drawThorn(2, 108, 1);
-
-  // Shaded leaves with dark central vein for crisp halftone contrast
-  const drawLeaf = (lx: number, ly: number, rot: number) => {
-    ctx.save();
-    ctx.translate(lx, ly);
-    ctx.rotate(rot);
-    const lg = ctx.createLinearGradient(-44, 0, 0, 0);
-    lg.addColorStop(0, "#FFFFFF");
-    lg.addColorStop(0.6, "#C8C8C8");
-    lg.addColorStop(1, "#707070");
-    ctx.fillStyle = lg;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(-22, -20, -48, 0);
-    ctx.quadraticCurveTo(-22, 20, 0, 0);
-    ctx.fill();
-
-    // Central vein
-    ctx.strokeStyle = "#000000";
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(-4, 0);
-    ctx.lineTo(-42, 0);
-    ctx.stroke();
-    ctx.restore();
-  };
-  drawLeaf(-3, 82, -0.35);
-  drawLeaf(2, 102, 2.75);
-
-  // Calyx sepals at base of bloom
-  ctx.fillStyle = "#CFCFCF";
-  [-0.55, 0, 0.55].forEach((ang) => {
-    ctx.save();
-    ctx.translate(0, 32);
-    ctx.rotate(ang);
-    ctx.beginPath();
-    ctx.moveTo(-6, 0);
-    ctx.lineTo(0, 18);
-    ctx.lineTo(6, 0);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  });
-
-  // Layered rose petals with dark edges + bright rims so every petal is visible
-  const petalLayers = [
-    { count: 6, dist: 30, rx: 28, ry: 21 },
-    { count: 5, dist: 21, rx: 23, ry: 17 },
-    { count: 5, dist: 13, rx: 17, ry: 13 },
-    { count: 4, dist: 6, rx: 11, ry: 9 },
-  ];
-
-  petalLayers.forEach((layer, lIdx) => {
-    for (let i = 0; i < layer.count; i++) {
-      const angle = (i / layer.count) * Math.PI * 2 + lIdx * 0.48;
-      ctx.save();
-      ctx.rotate(angle);
-      ctx.translate(0, -layer.dist);
-      const grad = ctx.createRadialGradient(0, 5, 2, 0, -5, layer.rx);
-      grad.addColorStop(0, "#4A4A4A");
-      grad.addColorStop(0.55, "#DCDCDC");
-      grad.addColorStop(0.9, "#FFFFFF");
-      grad.addColorStop(1, "#909090");
-      ctx.fillStyle = grad;
-      ctx.strokeStyle = "#000000";
-      ctx.lineWidth = 3.2;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, layer.rx, layer.ry, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-    }
-  });
-
-  // Crisp spiral center bud
-  const centerGrad = ctx.createRadialGradient(0, 0, 1, 0, 0, 12);
-  centerGrad.addColorStop(0, "#FFFFFF");
-  centerGrad.addColorStop(0.65, "#B0B0B0");
-  centerGrad.addColorStop(1, "#222222");
-  ctx.fillStyle = centerGrad;
-  ctx.strokeStyle = "#000000";
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.arc(0, 0, 11, 0, Math.PI * 2);
+  ctx.moveTo(0, s * 0.85);
+  ctx.bezierCurveTo(-s * 1.35, s * 0.1, -s * 1.15, -s * 0.95, 0, -s * 0.32);
+  ctx.bezierCurveTo(s * 1.15, -s * 0.95, s * 1.35, s * 0.1, 0, s * 0.85);
+  ctx.closePath();
   ctx.fill();
-  ctx.stroke();
 
   ctx.restore();
 
-  const imgData = ctx.getImageData(0, 0, width, height).data;
+  const imgData = ctx.getImageData(0, 0, boxW, boxH).data;
   const dots: TargetDot[] = [];
   const maxR = step * 0.47;
 
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
-      const px = Math.min(width - 1, Math.floor((col + 0.5) * step));
-      const py = Math.min(height - 1, Math.floor((row + 0.5) * step));
-      const idx = (py * width + px) * 4;
+      const px = Math.min(boxW - 1, Math.floor((col + 0.5) * step));
+      const py = Math.min(boxH - 1, Math.floor((row + 0.5) * step));
+      const idx = (py * boxW + px) * 4;
       const lum = imgData[idx] / 255;
       if (lum > 0.1) {
         dots.push({
-          x: (col + 0.5) * step,
-          y: (row + 0.5) * step,
-          r: Math.max(0.75, lum * maxR),
+          x: offsetX + (col + 0.5) * step,
+          y: offsetY + (row + 0.5) * step,
+          r: Math.max(0.9, lum * maxR),
         });
       }
     }
@@ -316,10 +293,8 @@ export function DotMatrixPortraitModal({
       const localT = Math.max(0, Math.min(1, (rawProgress - p.delay) / (1 - p.delay)));
       if (localT < 1) allDone = false;
 
-      const ease =
-        localT < 0.5
-          ? 4 * localT * localT * localT
-          : 1 - Math.pow(-2 * localT + 2, 3) / 2;
+      // Fast launch out of bottom point with smooth settle at target
+      const ease = 1 - Math.pow(1 - localT, 2.4);
       const x = p.startX + (p.targetX - p.startX) * ease;
       const y = p.startY + (p.targetY - p.startY) * ease;
       const r = p.startR + (p.targetR - p.startR) * ease;
@@ -414,34 +389,41 @@ export function DotMatrixPortraitModal({
       try {
         const vw = window.innerWidth;
         const vh = window.innerHeight;
-        const maxW = Math.min(vw * 0.9, 640);
-        const maxH = Math.min(vh * 0.72, 680);
+        const isMobile = vw < 640;
 
+        // Full-screen canvas so pixels rise from the very bottom edge of the screen
+        const canvasW = vw;
+        const canvasH = vh;
+
+        // Centered portrait frame inside the full-screen canvas
+        const maxBoxW = isMobile ? vw * 0.94 : Math.min(vw * 0.85, 640);
+        const maxBoxH = isMobile ? vh * 0.78 : Math.min(vh * 0.78, 700);
         const aspect = img.naturalWidth / img.naturalHeight || 0.8;
-        let displayW = maxW;
-        let displayH = displayW / aspect;
-        if (displayH > maxH) {
-          displayH = maxH;
-          displayW = displayH * aspect;
+        let boxW = maxBoxW;
+        let boxH = boxW / aspect;
+        if (boxH > maxBoxH) {
+          boxH = maxBoxH;
+          boxW = boxH * aspect;
         }
 
-        displayW = Math.max(240, Math.floor(displayW));
-        displayH = Math.max(240, Math.floor(displayH));
+        boxW = Math.max(240, Math.floor(boxW));
+        boxH = Math.max(240, Math.floor(boxH));
+        const offsetX = Math.floor((canvasW - boxW) / 2);
+        const offsetY = Math.floor((canvasH - boxH) / 2);
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const isMobile = vw < 640;
         const cols = isMobile ? 76 : 105;
-        const step = displayW / cols;
-        const rows = Math.floor(displayH / step);
+        const step = boxW / cols;
+        const rows = Math.floor(boxH / step);
 
-        sizeRef.current = { width: displayW, height: displayH, dpr, step };
+        sizeRef.current = { width: canvasW, height: canvasH, dpr, step };
 
         const canvas = canvasRef.current;
         if (!canvas) return;
-        canvas.width = Math.floor(displayW * dpr);
-        canvas.height = Math.floor(displayH * dpr);
-        canvas.style.width = `${displayW}px`;
-        canvas.style.height = `${displayH}px`;
+        canvas.width = Math.floor(canvasW * dpr);
+        canvas.height = Math.floor(canvasH * dpr);
+        canvas.style.width = `${canvasW}px`;
+        canvas.style.height = `${canvasH}px`;
 
         const offscreen = document.createElement("canvas");
         offscreen.width = cols;
@@ -478,18 +460,18 @@ export function DotMatrixPortraitModal({
             const normalized = Math.max(0, Math.min(1, (rawLum - minLum) / lumRange));
             const sig = 1 / (1 + Math.exp(-7 * (normalized - 0.46)));
 
-            const targetX = (col + 0.5) * step;
-            const targetY = (row + 0.5) * step;
+            const targetX = offsetX + (col + 0.5) * step;
+            const targetY = offsetY + (row + 0.5) * step;
             const targetR = minRadius + sig * (maxRadius - minRadius);
 
             particles.push({
-              startX: Math.random() * displayW,
-              startY: Math.random() * displayH,
-              startR: 1.2,
+              startX: canvasW * 0.5,
+              startY: canvasH - 4,
+              startR: 1.6,
               targetX,
               targetY,
               targetR,
-              delay: Math.random() * 0.55,
+              delay: Math.random() * 0.45,
             });
           }
         }
@@ -497,7 +479,7 @@ export function DotMatrixPortraitModal({
         particlesRef.current = particles;
         setPhase("portrait");
 
-        const portraitDurationMs = 16000;
+        const portraitDurationMs = 10500;
         const startTime = performance.now();
 
         const loop = (now: number) => {
@@ -509,41 +491,140 @@ export function DotMatrixPortraitModal({
 
             // Wait 3 seconds on the completed pixel portrait
             timerRef.current = setTimeout(() => {
-              const birthdayTargets = buildTextTargets(
-                displayW,
-                displayH,
-                step,
-                "Happy Birthday",
-                "Sweetheart",
-                0.85
-              );
-              // Fast morph into "Happy Birthday Sweetheart"
-              runMorphStage(birthdayTargets, 1500, 0.18, "birthday", () => {
-                setPhase("hold_birthday");
+              // 1) Portrait pixels fly one-by-one into a single top-center point & exit screen
+              const exitParticles: Particle[] = particlesRef.current.map((p) => ({
+                startX: p.targetX,
+                startY: p.targetY,
+                startR: p.targetR,
+                targetX: canvasW * 0.5,
+                targetY: -12,
+                targetR: 0,
+                delay: Math.random() * 0.45,
+              }));
+              particlesRef.current = exitParticles;
+              setPhase("exit_portrait");
 
-                // Wait 2.5 seconds, then fast morph into "Love uhh babe"
-                timerRef.current = setTimeout(() => {
-                  const textTargets = buildTextTargets(
-                    displayW,
-                    displayH,
+              const exitDurationMs = 1900;
+              const exitStart = performance.now();
+
+              const exitLoop = (nowExit: number) => {
+                const exitDone = drawFrame(nowExit - exitStart, exitDurationMs);
+                if (exitDone) {
+                  drawFrame(exitDurationMs, exitDurationMs);
+                  rafRef.current = null;
+
+                  // 2) Fresh pixels rise from bottom-center point into "Happy Birthday Sweetheart"
+                  const birthdayTargets = buildTextTargets(
+                    boxW,
+                    boxH,
                     step,
-                    "Love uhh",
-                    "babe",
-                    1.15
-                  );
-                  runMorphStage(textTargets, 1400, 0.18, "text", () => {
-                    setPhase("hold_text");
+                    "Happy Birthday",
+                    "Sweetheart",
+                    0.85
+                  ).map((d) => ({ x: offsetX + d.x, y: offsetY + d.y, r: d.r }));
 
-                    // Wait 2 seconds on "Love uhh babe", then morph into Rose
-                    timerRef.current = setTimeout(() => {
-                      const roseTargets = buildRoseTargets(displayW, displayH, step);
-                      runMorphStage(roseTargets, 2400, 0.25, "rose", () => {
-                        setPhase("complete");
-                      });
-                    }, 2000);
-                  });
-                }, 2500);
-              });
+                  particlesRef.current = birthdayTargets.map((target) => ({
+                    startX: canvasW * 0.5,
+                    startY: canvasH - 4,
+                    startR: 1.6,
+                    targetX: target.x,
+                    targetY: target.y,
+                    targetR: target.r,
+                    delay: Math.random() * 0.3,
+                  }));
+                  setPhase("birthday");
+
+                  const bdayDurationMs = 1700;
+                  const bdayStart = performance.now();
+                  const bdayLoop = (nowBday: number) => {
+                    const bdayDone = drawFrame(nowBday - bdayStart, bdayDurationMs);
+                    if (bdayDone) {
+                      drawFrame(bdayDurationMs, bdayDurationMs);
+                      rafRef.current = null;
+                      setPhase("hold_birthday");
+
+                      // 3) Wait 2.5s, then morph into "Love uhh babe"
+                      timerRef.current = setTimeout(() => {
+                        const textTargets = buildTextTargets(
+                          boxW,
+                          boxH,
+                          step,
+                          "Love uhh",
+                          "babe",
+                          1.15
+                        ).map((d) => ({ x: offsetX + d.x, y: offsetY + d.y, r: d.r }));
+
+                        runMorphStage(textTargets, 1300, 0.18, "text", () => {
+                          setPhase("hold_text");
+
+                          // 4) Wait 2s, then morph into "Ummaaa..."
+                          timerRef.current = setTimeout(() => {
+                            const ummaaaTargets = buildSingleLineTargets(
+                              boxW,
+                              boxH,
+                              offsetX,
+                              offsetY,
+                              step,
+                              "Ummaaa..."
+                            );
+                            runMorphStage(ummaaaTargets, 1200, 0.18, "ummaaa", () => {
+                              setPhase("hold_ummaaa");
+
+                              // 5) Wait 2s, then launch small Love Icon from bottom point
+                              timerRef.current = setTimeout(() => {
+                                const heartTargets = buildHeartTargets(
+                                  boxW,
+                                  boxH,
+                                  offsetX,
+                                  offsetY,
+                                  step
+                                );
+                                particlesRef.current = heartTargets.map((target) => ({
+                                  startX: canvasW * 0.5,
+                                  startY: canvasH - 4,
+                                  startR: 1.6,
+                                  targetX: target.x,
+                                  targetY: target.y,
+                                  targetR: target.r,
+                                  delay: Math.random() * 0.4,
+                                }));
+
+                                setPhase("heart");
+                                const heartDurationMs = 2400;
+                                const heartStart = performance.now();
+
+                                const heartLoop = (nowHeart: number) => {
+                                  const heartDone = drawFrame(nowHeart - heartStart, heartDurationMs);
+                                  if (heartDone) {
+                                    drawFrame(heartDurationMs, heartDurationMs);
+                                    rafRef.current = null;
+                                    setPhase("complete");
+                                    timerRef.current = setTimeout(() => {
+                                      onClose();
+                                    }, 1800);
+                                  } else {
+                                    rafRef.current = requestAnimationFrame(heartLoop);
+                                  }
+                                };
+
+                                rafRef.current = requestAnimationFrame(heartLoop);
+                              }, 2000);
+                            });
+                          }, 2000);
+                        });
+                      }, 2500);
+                    } else {
+                      rafRef.current = requestAnimationFrame(bdayLoop);
+                    }
+                  };
+
+                  rafRef.current = requestAnimationFrame(bdayLoop);
+                } else {
+                  rafRef.current = requestAnimationFrame(exitLoop);
+                }
+              };
+
+              rafRef.current = requestAnimationFrame(exitLoop);
             }, 3000);
           } else {
             rafRef.current = requestAnimationFrame(loop);
@@ -561,7 +642,7 @@ export function DotMatrixPortraitModal({
       setPhase("error");
       setErrorMsg("Could not load /images/portrait.jpg.");
     };
-  }, [clearTimers, drawFrame, runMorphStage]);
+  }, [clearTimers, drawFrame, onClose, runMorphStage]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -571,11 +652,8 @@ export function DotMatrixPortraitModal({
     }
 
     if (autoStart) {
-      const timer = setTimeout(() => {
-        startReveal();
-      }, 250);
+      startReveal();
       return () => {
-        clearTimeout(timer);
         clearTimers();
       };
     }
@@ -600,7 +678,7 @@ export function DotMatrixPortraitModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.45 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-0 overflow-hidden"
         >
           {/* Minimal Close Button */}
           <button
@@ -612,9 +690,9 @@ export function DotMatrixPortraitModal({
             <X className="h-4 w-4" />
           </button>
 
-          {/* Canvas Container */}
-          <div className="relative flex flex-col items-center justify-center">
-            <canvas ref={canvasRef} className="block rounded-xl bg-black" />
+          {/* Full-Screen Canvas Container */}
+          <div className="relative w-full h-full flex items-center justify-center">
+            <canvas ref={canvasRef} className="block bg-black" />
 
             {phase === "idle" && (
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
@@ -634,8 +712,8 @@ export function DotMatrixPortraitModal({
             )}
           </div>
 
-          {/* Minimal Footer Controls */}
-          <div className="mt-5 min-h-[44px] flex items-center justify-center gap-3">
+          {/* Minimal Floating Footer Controls */}
+          <div className="absolute bottom-5 left-0 right-0 z-20 flex items-center justify-center gap-3 pointer-events-none">
             {phase === "portrait" && (
               <p className="text-xs uppercase tracking-[0.25em] text-white/55 animate-pulse">
                 Forming Portrait...
@@ -646,7 +724,7 @@ export function DotMatrixPortraitModal({
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-3"
+                className="flex items-center gap-3 pointer-events-auto"
               >
                 <button
                   type="button"

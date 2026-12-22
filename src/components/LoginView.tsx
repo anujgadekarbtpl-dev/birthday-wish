@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Eye, EyeOff, Heart, Lock, Sparkles } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Heart, Lock, Sparkles } from "lucide-react";
 import { RomanticBackground } from "@/components/RomanticBackground";
 
 export function LoginView() {
@@ -171,8 +171,10 @@ export function LoginView() {
             className="relative w-full min-h-[48px] overflow-hidden rounded-full bg-[#F43F5E] hover:bg-[#E11D48] py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_10px_30px_rgba(244,63,94,0.4)] transition-all disabled:opacity-80"
           >
             <span className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer" />
-            <span className="relative z-10">
-              {unlocking ? "Opening Your World ♡" : "Unlock My Little World ♡"}
+            <span className="relative z-10 inline-flex items-center justify-center gap-2">
+              <Heart className="h-4 w-4 fill-white text-white" />
+              <span>{unlocking ? "Opening Your World" : "Unlock My Little World"}</span>
+              {!unlocking && <ArrowRight className="h-4 w-4" />}
             </span>
           </motion.button>
         </motion.form>
