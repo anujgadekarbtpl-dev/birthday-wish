@@ -74,9 +74,6 @@ export function OurMomentView() {
               <span>Our Favourite Frame</span>
             </div>
           </div>
-          <p className="mt-4 mb-2 font-editorial italic text-base sm:text-xl text-blue-50/90">
-            &ldquo;Not just a photograph, but one of my favourite little pieces of happiness.&rdquo;
-          </p>
         </motion.div>
 
         <motion.div
@@ -86,9 +83,6 @@ export function OurMomentView() {
           transition={{ duration: 0.8 }}
           className="mt-14 sm:mt-16 space-y-4 max-w-2xl mx-auto"
         >
-          <p className="font-editorial text-lg sm:text-2xl text-blue-100/90">
-            Nehaa, no matter how many pages I create, no website could ever contain everything I feel for you.
-          </p>
           <h2 className="font-serif text-3xl sm:text-4xl text-white inline-flex flex-wrap items-center justify-center gap-2.5">
             <span>Happy Birthday, My Bubuuuu</span>
             <Heart className="h-7 w-7 fill-[#FB7185] text-[#FB7185]" />
