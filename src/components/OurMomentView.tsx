@@ -1,14 +1,24 @@
 "use client";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Heart, Sparkles } from "lucide-react";
 import { RomanticBackground } from "@/components/RomanticBackground";
 import { ChapterNav } from "@/components/ChapterNav";
+import { DotMatrixPortraitModal } from "@/components/DotMatrixPortraitModal";
 
 export function OurMomentView() {
+  const [showPortrait, setShowPortrait] = useState(true);
+
   return (
     <main className="relative min-h-screen px-4 sm:px-6 py-8 sm:py-14 pb-24 flex flex-col items-center overflow-x-hidden">
       <RomanticBackground />
       <ChapterNav />
+
+      <DotMatrixPortraitModal
+        isOpen={showPortrait}
+        onClose={() => setShowPortrait(false)}
+        autoStart={true}
+      />
 
       <div className="max-w-3xl w-full text-center">
         <motion.div
@@ -24,6 +34,16 @@ export function OurMomentView() {
           <h1 className="mt-2 font-serif text-3xl sm:text-5xl text-white">
             One Picture, A Thousand Feelings.
           </h1>
+          <div className="mt-5">
+            <button
+              type="button"
+              onClick={() => setShowPortrait(true)}
+              className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/30 px-5 py-2 text-xs font-semibold tracking-wide text-white hover:bg-white/25 transition"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#FCD34D]" />
+              <span>Replay Dot Matrix Portrait</span>
+            </button>
+          </div>
         </motion.div>
 
         <motion.div
